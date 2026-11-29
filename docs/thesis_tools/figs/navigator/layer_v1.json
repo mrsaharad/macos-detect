@@ -1,0 +1,306 @@
+{
+  "name": "macOS Detect v1 — coverage",
+  "versions": {
+    "attack": "19",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "ผลทดสอบกฎ 26 ข้อด้วย Atomic Red Team (dev หลังปรับกฎ + eval + manual)",
+  "filters": {
+    "platforms": [
+      "macOS"
+    ]
+  },
+  "hideDisabled": false,
+  "techniques": [
+    {
+      "techniqueID": "T1016",
+      "tactic": "discovery",
+      "color": "#5aa469",
+      "comment": "dev: ตรวจจับ 2/2 test; กฎ MD-0025",
+      "enabled": true,
+      "showSubtechniques": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1033",
+      "tactic": "discovery",
+      "color": "#eb5757",
+      "comment": "eval: ตรวจจับ 0/1 test",
+      "enabled": true,
+      "showSubtechniques": true,
+      "score": 0
+    },
+    {
+      "techniqueID": "T1053.003",
+      "tactic": "persistence",
+      "color": "#5aa469",
+      "comment": "dev: ตรวจจับ 1/1 test; กฎ MD-0013",
+      "enabled": true,
+      "showSubtechniques": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1056.002",
+      "tactic": "credential-access",
+      "color": "#9ec5fe",
+      "comment": "มีกฎแต่ไม่ได้ทดสอบ; กฎ MD-0004",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1057",
+      "tactic": "discovery",
+      "color": "#eb5757",
+      "comment": "eval: ตรวจจับ 0/1 test",
+      "enabled": true,
+      "showSubtechniques": true,
+      "score": 0
+    },
+    {
+      "techniqueID": "T1059.002",
+      "tactic": "execution",
+      "color": "#5aa469",
+      "comment": "dev: ตรวจจับ 1/1 test; กฎ MD-0006",
+      "enabled": true,
+      "showSubtechniques": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1059.004",
+      "tactic": "execution",
+      "color": "#5aa469",
+      "comment": "dev: ตรวจจับ 3/3 test; กฎ MD-0007",
+      "enabled": true,
+      "showSubtechniques": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1059.006",
+      "tactic": "execution",
+      "color": "#f2994a",
+      "comment": "manual: ตรวจจับ 0/1 test; กฎ MD-0008",
+      "enabled": true,
+      "showSubtechniques": true,
+      "score": 0
+    },
+    {
+      "techniqueID": "T1070.003",
+      "tactic": "stealth",
+      "color": "#f2c94c",
+      "comment": "dev: ตรวจจับ 4/6 test; กฎ MD-0018, MD-0026",
+      "enabled": true,
+      "showSubtechniques": true,
+      "score": 67
+    },
+    {
+      "techniqueID": "T1082",
+      "tactic": "discovery",
+      "color": "#f2c94c",
+      "comment": "dev: ตรวจจับ 3/6 test; กฎ MD-0022",
+      "enabled": true,
+      "showSubtechniques": true,
+      "score": 50
+    },
+    {
+      "techniqueID": "T1083",
+      "tactic": "discovery",
+      "color": "#eb5757",
+      "comment": "eval: ตรวจจับ 0/1 test",
+      "enabled": true,
+      "showSubtechniques": true,
+      "score": 0
+    },
+    {
+      "techniqueID": "T1087.001",
+      "tactic": "discovery",
+      "color": "#f2c94c",
+      "comment": "dev: ตรวจจับ 3/5 test; กฎ MD-0023",
+      "enabled": true,
+      "showSubtechniques": true,
+      "score": 60
+    },
+    {
+      "techniqueID": "T1105",
+      "tactic": "command-and-control",
+      "color": "#eb5757",
+      "comment": "eval: ตรวจจับ 0/2 test",
+      "enabled": true,
+      "showSubtechniques": true,
+      "score": 0
+    },
+    {
+      "techniqueID": "T1140",
+      "tactic": "stealth",
+      "color": "#f2c94c",
+      "comment": "eval: ตรวจจับ 4/6 test; กฎ MD-0019",
+      "enabled": true,
+      "showSubtechniques": true,
+      "score": 67
+    },
+    {
+      "techniqueID": "T1201",
+      "tactic": "discovery",
+      "color": "#eb5757",
+      "comment": "eval: ตรวจจับ 0/1 test",
+      "enabled": true,
+      "showSubtechniques": true,
+      "score": 0
+    },
+    {
+      "techniqueID": "T1204.002",
+      "tactic": "execution",
+      "color": "#9ec5fe",
+      "comment": "มีกฎแต่ไม่ได้ทดสอบ; กฎ MD-0009",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1217",
+      "tactic": "discovery",
+      "color": "#eb5757",
+      "comment": "eval: ตรวจจับ 0/3 test",
+      "enabled": true,
+      "showSubtechniques": true,
+      "score": 0
+    },
+    {
+      "techniqueID": "T1518",
+      "tactic": "discovery",
+      "color": "#9ec5fe",
+      "comment": "มีกฎแต่ไม่ได้ทดสอบ; กฎ MD-0024",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1518.001",
+      "tactic": "discovery",
+      "color": "#5aa469",
+      "comment": "dev: ตรวจจับ 1/1 test; กฎ MD-0024",
+      "enabled": true,
+      "showSubtechniques": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1543.001",
+      "tactic": "persistence",
+      "color": "#5aa469",
+      "comment": "dev: ตรวจจับ 2/2 test; กฎ MD-0011",
+      "enabled": true,
+      "showSubtechniques": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1543.004",
+      "tactic": "persistence",
+      "color": "#5aa469",
+      "comment": "eval: ตรวจจับ 1/1 test; กฎ MD-0012",
+      "enabled": true,
+      "showSubtechniques": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1546.004",
+      "tactic": "persistence",
+      "color": "#5aa469",
+      "comment": "dev: ตรวจจับ 2/2 test; กฎ MD-0014",
+      "enabled": true,
+      "showSubtechniques": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1547.015",
+      "tactic": "persistence",
+      "color": "#f2994a",
+      "comment": "eval: ตรวจจับ 0/1 test; กฎ MD-0015",
+      "enabled": true,
+      "showSubtechniques": true,
+      "score": 0
+    },
+    {
+      "techniqueID": "T1552.004",
+      "tactic": "credential-access",
+      "color": "#9ec5fe",
+      "comment": "มีกฎแต่ไม่ได้ทดสอบ; กฎ MD-0005",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1553.001",
+      "tactic": "stealth",
+      "color": "#5aa469",
+      "comment": "dev: ตรวจจับ 1/1 test; กฎ MD-0017",
+      "enabled": true,
+      "showSubtechniques": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1555.001",
+      "tactic": "credential-access",
+      "color": "#9ec5fe",
+      "comment": "มีกฎแต่ไม่ได้ทดสอบ; กฎ MD-0001, MD-0002, MD-0003",
+      "enabled": true,
+      "showSubtechniques": true
+    },
+    {
+      "techniqueID": "T1564.001",
+      "tactic": "stealth",
+      "color": "#f2c94c",
+      "comment": "dev: ตรวจจับ 2/3 test; กฎ MD-0016",
+      "enabled": true,
+      "showSubtechniques": true,
+      "score": 67
+    },
+    {
+      "techniqueID": "T1569.001",
+      "tactic": "execution",
+      "color": "#5aa469",
+      "comment": "eval: ตรวจจับ 1/1 test; กฎ MD-0010",
+      "enabled": true,
+      "showSubtechniques": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1685",
+      "tactic": "defense-impairment",
+      "color": "#5aa469",
+      "comment": "eval: ตรวจจับ 1/1 test; กฎ MD-0020",
+      "enabled": true,
+      "showSubtechniques": true,
+      "score": 100
+    },
+    {
+      "techniqueID": "T1686",
+      "tactic": "defense-impairment",
+      "color": "#5aa469",
+      "comment": "manual: ตรวจจับ 1/1 test; กฎ MD-0021",
+      "enabled": true,
+      "showSubtechniques": true,
+      "score": 100
+    }
+  ],
+  "legendItems": [
+    {
+      "label": "ตรวจจับได้ทุก test",
+      "color": "#5aa469"
+    },
+    {
+      "label": "ตรวจจับได้บาง test",
+      "color": "#f2c94c"
+    },
+    {
+      "label": "มีกฎแต่ตรวจจับไม่ได้",
+      "color": "#f2994a"
+    },
+    {
+      "label": "ไม่มีกฎรองรับ",
+      "color": "#eb5757"
+    },
+    {
+      "label": "มีกฎแต่ไม่ได้ทดสอบ",
+      "color": "#9ec5fe"
+    }
+  ],
+  "showTacticRowBackground": true,
+  "selectSubtechniquesWithParent": false
+}
