@@ -1,0 +1,2339 @@
+{
+ "name": "macOS Detect v1 — coverage (focused)",
+ "versions": {
+  "attack": "19",
+  "navigator": "5.1.0",
+  "layer": "4.5"
+ },
+ "domain": "enterprise-attack",
+ "description": "ผลทดสอบกฎ 26 ข้อด้วย Atomic Red Team (dev หลังปรับกฎ + eval + manual)",
+ "filters": {
+  "platforms": [
+   "macOS"
+  ]
+ },
+ "hideDisabled": true,
+ "techniques": [
+  {
+   "techniqueID": "T1016",
+   "color": "#5aa469",
+   "comment": "dev: ตรวจจับ 2/2 test; กฎ MD-0025",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 100,
+   "tactic": "discovery"
+  },
+  {
+   "techniqueID": "T1033",
+   "color": "#eb5757",
+   "comment": "eval: ตรวจจับ 0/1 test",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 0,
+   "tactic": "discovery"
+  },
+  {
+   "techniqueID": "T1053.003",
+   "color": "#5aa469",
+   "comment": "dev: ตรวจจับ 1/1 test; กฎ MD-0013",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 100,
+   "tactic": "execution"
+  },
+  {
+   "techniqueID": "T1053.003",
+   "color": "#5aa469",
+   "comment": "dev: ตรวจจับ 1/1 test; กฎ MD-0013",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 100,
+   "tactic": "persistence"
+  },
+  {
+   "techniqueID": "T1056.002",
+   "color": "#9ec5fe",
+   "comment": "มีกฎแต่ไม่ได้ทดสอบ; กฎ MD-0004",
+   "enabled": true,
+   "showSubtechniques": true,
+   "tactic": "credential-access"
+  },
+  {
+   "techniqueID": "T1057",
+   "color": "#eb5757",
+   "comment": "eval: ตรวจจับ 0/1 test",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 0,
+   "tactic": "discovery"
+  },
+  {
+   "techniqueID": "T1059.002",
+   "color": "#5aa469",
+   "comment": "dev: ตรวจจับ 1/1 test; กฎ MD-0006",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 100,
+   "tactic": "execution"
+  },
+  {
+   "techniqueID": "T1059.004",
+   "color": "#5aa469",
+   "comment": "dev: ตรวจจับ 3/3 test; กฎ MD-0007",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 100,
+   "tactic": "execution"
+  },
+  {
+   "techniqueID": "T1059.006",
+   "color": "#f2994a",
+   "comment": "manual: ตรวจจับ 0/1 test; กฎ MD-0008",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 0,
+   "tactic": "execution"
+  },
+  {
+   "techniqueID": "T1070.003",
+   "color": "#f2c94c",
+   "comment": "dev: ตรวจจับ 4/6 test; กฎ MD-0018, MD-0026",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 67,
+   "tactic": "stealth"
+  },
+  {
+   "techniqueID": "T1082",
+   "color": "#f2c94c",
+   "comment": "dev: ตรวจจับ 3/6 test; กฎ MD-0022",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 50,
+   "tactic": "discovery"
+  },
+  {
+   "techniqueID": "T1083",
+   "color": "#eb5757",
+   "comment": "eval: ตรวจจับ 0/1 test",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 0,
+   "tactic": "discovery"
+  },
+  {
+   "techniqueID": "T1087.001",
+   "color": "#f2c94c",
+   "comment": "dev: ตรวจจับ 3/5 test; กฎ MD-0023",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 60,
+   "tactic": "discovery"
+  },
+  {
+   "techniqueID": "T1105",
+   "color": "#eb5757",
+   "comment": "eval: ตรวจจับ 0/2 test",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 0,
+   "tactic": "command-and-control"
+  },
+  {
+   "techniqueID": "T1140",
+   "color": "#f2c94c",
+   "comment": "eval: ตรวจจับ 4/6 test; กฎ MD-0019",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 67,
+   "tactic": "stealth"
+  },
+  {
+   "techniqueID": "T1201",
+   "color": "#eb5757",
+   "comment": "eval: ตรวจจับ 0/1 test",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 0,
+   "tactic": "discovery"
+  },
+  {
+   "techniqueID": "T1204.002",
+   "color": "#9ec5fe",
+   "comment": "มีกฎแต่ไม่ได้ทดสอบ; กฎ MD-0009",
+   "enabled": true,
+   "showSubtechniques": true,
+   "tactic": "execution"
+  },
+  {
+   "techniqueID": "T1217",
+   "color": "#eb5757",
+   "comment": "eval: ตรวจจับ 0/3 test",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 0,
+   "tactic": "discovery"
+  },
+  {
+   "techniqueID": "T1518",
+   "color": "#9ec5fe",
+   "comment": "มีกฎแต่ไม่ได้ทดสอบ; กฎ MD-0024",
+   "enabled": true,
+   "showSubtechniques": true,
+   "tactic": "discovery"
+  },
+  {
+   "techniqueID": "T1518.001",
+   "color": "#5aa469",
+   "comment": "dev: ตรวจจับ 1/1 test; กฎ MD-0024",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 100,
+   "tactic": "discovery"
+  },
+  {
+   "techniqueID": "T1543.001",
+   "color": "#5aa469",
+   "comment": "dev: ตรวจจับ 2/2 test; กฎ MD-0011",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 100,
+   "tactic": "persistence"
+  },
+  {
+   "techniqueID": "T1543.004",
+   "color": "#5aa469",
+   "comment": "eval: ตรวจจับ 1/1 test; กฎ MD-0012",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 100,
+   "tactic": "persistence"
+  },
+  {
+   "techniqueID": "T1546.004",
+   "color": "#5aa469",
+   "comment": "dev: ตรวจจับ 2/2 test; กฎ MD-0014",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 100,
+   "tactic": "persistence"
+  },
+  {
+   "techniqueID": "T1547.015",
+   "color": "#f2994a",
+   "comment": "eval: ตรวจจับ 0/1 test; กฎ MD-0015",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 0,
+   "tactic": "persistence"
+  },
+  {
+   "techniqueID": "T1552.004",
+   "color": "#9ec5fe",
+   "comment": "มีกฎแต่ไม่ได้ทดสอบ; กฎ MD-0005",
+   "enabled": true,
+   "showSubtechniques": true,
+   "tactic": "credential-access"
+  },
+  {
+   "techniqueID": "T1553.001",
+   "color": "#5aa469",
+   "comment": "dev: ตรวจจับ 1/1 test; กฎ MD-0017",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 100,
+   "tactic": "defense-impairment"
+  },
+  {
+   "techniqueID": "T1555.001",
+   "color": "#9ec5fe",
+   "comment": "มีกฎแต่ไม่ได้ทดสอบ; กฎ MD-0001, MD-0002, MD-0003",
+   "enabled": true,
+   "showSubtechniques": true,
+   "tactic": "credential-access"
+  },
+  {
+   "techniqueID": "T1564.001",
+   "color": "#f2c94c",
+   "comment": "dev: ตรวจจับ 2/3 test; กฎ MD-0016",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 67,
+   "tactic": "stealth"
+  },
+  {
+   "techniqueID": "T1569.001",
+   "color": "#5aa469",
+   "comment": "eval: ตรวจจับ 1/1 test; กฎ MD-0010",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 100,
+   "tactic": "execution"
+  },
+  {
+   "techniqueID": "T1685",
+   "color": "#5aa469",
+   "comment": "eval: ตรวจจับ 1/1 test; กฎ MD-0020",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 100,
+   "tactic": "defense-impairment"
+  },
+  {
+   "techniqueID": "T1686",
+   "color": "#5aa469",
+   "comment": "manual: ตรวจจับ 1/1 test; กฎ MD-0021",
+   "enabled": true,
+   "showSubtechniques": true,
+   "score": 100,
+   "tactic": "defense-impairment"
+  },
+  {
+   "techniqueID": "T1552",
+   "tactic": "credential-access",
+   "enabled": true,
+   "showSubtechniques": true
+  },
+  {
+   "techniqueID": "T1204",
+   "tactic": "execution",
+   "enabled": true,
+   "showSubtechniques": true
+  },
+  {
+   "techniqueID": "T1543",
+   "tactic": "persistence",
+   "enabled": true,
+   "showSubtechniques": true
+  },
+  {
+   "techniqueID": "T1553",
+   "tactic": "defense-impairment",
+   "enabled": true,
+   "showSubtechniques": true
+  },
+  {
+   "techniqueID": "T1547",
+   "tactic": "persistence",
+   "enabled": true,
+   "showSubtechniques": true
+  },
+  {
+   "techniqueID": "T1555",
+   "tactic": "credential-access",
+   "enabled": true,
+   "showSubtechniques": true
+  },
+  {
+   "techniqueID": "T1056",
+   "tactic": "credential-access",
+   "enabled": true,
+   "showSubtechniques": true
+  },
+  {
+   "techniqueID": "T1070",
+   "tactic": "stealth",
+   "enabled": true,
+   "showSubtechniques": true
+  },
+  {
+   "techniqueID": "T1564",
+   "tactic": "stealth",
+   "enabled": true,
+   "showSubtechniques": true
+  },
+  {
+   "techniqueID": "T1059",
+   "tactic": "execution",
+   "enabled": true,
+   "showSubtechniques": true
+  },
+  {
+   "techniqueID": "T1569",
+   "tactic": "execution",
+   "enabled": true,
+   "showSubtechniques": true
+  },
+  {
+   "techniqueID": "T1087",
+   "tactic": "discovery",
+   "enabled": true,
+   "showSubtechniques": true
+  },
+  {
+   "techniqueID": "T1053",
+   "tactic": "execution",
+   "enabled": true,
+   "showSubtechniques": true
+  },
+  {
+   "techniqueID": "T1546",
+   "tactic": "persistence",
+   "enabled": true,
+   "showSubtechniques": true
+  },
+  {
+   "techniqueID": "T1053",
+   "tactic": "persistence",
+   "enabled": true,
+   "showSubtechniques": true
+  },
+  {
+   "techniqueID": "T1205.002",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1205.002",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1205.002",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1560.001",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1021.005",
+   "tactic": "lateral-movement",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1687",
+   "tactic": "defense-impairment",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1113",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1037",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1037",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1557",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1557",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1132.001",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1027.009",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1556.003",
+   "tactic": "defense-impairment",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1556.003",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1556.003",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1056.001",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1056.001",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1564.012",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1222.002",
+   "tactic": "defense-impairment",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1110.001",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1003",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1129",
+   "tactic": "execution",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1561.002",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1498.001",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1574.007",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1574.007",
+   "tactic": "execution",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1564.008",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1491.002",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1027.013",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1499.001",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1014",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1059.007",
+   "tactic": "execution",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1685.003",
+   "tactic": "defense-impairment",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1123",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1543",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1133",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1133",
+   "tactic": "initial-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1546.006",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1546.006",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1539",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1568.002",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1016.001",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1548.003",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1560.003",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1069",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1114",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1499.003",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1195.001",
+   "tactic": "initial-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1561",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1071.004",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1555.002",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1025",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1074.001",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1036.005",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1565.001",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1110.002",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1547",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1036.008",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1489",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1652",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1087.002",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1071.005",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1080",
+   "tactic": "lateral-movement",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1213.006",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1573.001",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1176.001",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1568.001",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1497.001",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1497.001",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1053.003",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1069.002",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1566.002",
+   "tactic": "initial-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1499.004",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1021.004",
+   "tactic": "lateral-movement",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1566.001",
+   "tactic": "initial-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1027.008",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1119",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1689",
+   "tactic": "defense-impairment",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1115",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1555.005",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1007",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1040",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1040",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1553.002",
+   "tactic": "defense-impairment",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1565.003",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1135",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1120",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1036.009",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1071",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1074.002",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1053",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1498.002",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1176",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1499.002",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1195.003",
+   "tactic": "initial-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1106",
+   "tactic": "execution",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1558.005",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1070.007",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1005",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1098.007",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1098.007",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1195",
+   "tactic": "initial-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1190",
+   "tactic": "initial-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1558",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1567",
+   "tactic": "exfiltration",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1219",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1560.002",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1684",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1036",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1070.008",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1037.002",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1037.002",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1659",
+   "tactic": "initial-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1659",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1055",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1055",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1567.004",
+   "tactic": "exfiltration",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1205",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1205",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1205",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1218",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1070.006",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1620",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1016.002",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1480.002",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1564.011",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1518.002",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1010",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1497.003",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1497.003",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1563.001",
+   "tactic": "lateral-movement",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1029",
+   "tactic": "exfiltration",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1572",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1011",
+   "tactic": "exfiltration",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1560",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1021",
+   "tactic": "lateral-movement",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1071.003",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1218.015",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1553.006",
+   "tactic": "defense-impairment",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1543.004",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1555.003",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1491",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1557.003",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1557.003",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1563",
+   "tactic": "lateral-movement",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1027.001",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1505.003",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1685.006",
+   "tactic": "defense-impairment",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1011.001",
+   "tactic": "exfiltration",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1078.001",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1078.001",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1078.001",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1078.001",
+   "tactic": "initial-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1546.005",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1546.005",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1574.006",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1574.006",
+   "tactic": "execution",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1136.001",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1674",
+   "tactic": "execution",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1092",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1222",
+   "tactic": "defense-impairment",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1176.002",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1027.016",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1548",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1548.001",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1110.003",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1090.002",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1056.003",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1056.003",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1098.004",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1098.004",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1673",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1125",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1496.002",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1090",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1204.005",
+   "tactic": "execution",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1136.002",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1564.014",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1020",
+   "tactic": "exfiltration",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1219.001",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1036.002",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1027.017",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1542.002",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1542.002",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1048.001",
+   "tactic": "exfiltration",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1568",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1036.004",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1647",
+   "tactic": "defense-impairment",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1114.003",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1074",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1649",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1049",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1542",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1542",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1552.003",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1559.003",
+   "tactic": "execution",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1497",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1497",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1102",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1552.001",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1568.003",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1547.015",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1104",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1657",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1480",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1606.001",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1654",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1567.001",
+   "tactic": "exfiltration",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1205.001",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1205.001",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1205.001",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1491.001",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1564.002",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1048.002",
+   "tactic": "exfiltration",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1497.002",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1497.002",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1072",
+   "tactic": "execution",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1072",
+   "tactic": "lateral-movement",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1041",
+   "tactic": "exfiltration",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1606",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1621",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1554",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1071.002",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1212",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1546.014",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1546.014",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1102.003",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1210",
+   "tactic": "lateral-movement",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1534",
+   "tactic": "lateral-movement",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1199",
+   "tactic": "initial-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1069.001",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1098",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1098",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1048",
+   "tactic": "exfiltration",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1547.006",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1547.006",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1678",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1056.002",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1052.001",
+   "tactic": "exfiltration",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1566",
+   "tactic": "initial-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1496.001",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1090.003",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1110",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1219.003",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1565",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1559",
+   "tactic": "execution",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1001",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1039",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1574",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1574",
+   "tactic": "execution",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1036.012",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1059.011",
+   "tactic": "execution",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1027.005",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1078",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1078",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1078",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1078",
+   "tactic": "initial-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1571",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1068",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1564.009",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1531",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1110.004",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1027",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1556.006",
+   "tactic": "defense-impairment",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1556.006",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1556.006",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1036.001",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1564.006",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1027.014",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1546",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1546.004",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1486",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1690",
+   "tactic": "defense-impairment",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1548.004",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1573",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1567.003",
+   "tactic": "exfiltration",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1056",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1566.004",
+   "tactic": "initial-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1195.002",
+   "tactic": "initial-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1036.003",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1102.002",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1203",
+   "tactic": "execution",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1667",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1573.002",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1567.002",
+   "tactic": "exfiltration",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1570",
+   "tactic": "lateral-movement",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1037.005",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1037.005",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1614.001",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1095",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1027.003",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1001.003",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1030",
+   "tactic": "exfiltration",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1078.002",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1078.002",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1078.002",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1078.002",
+   "tactic": "initial-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1546.018",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1546.018",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1553.004",
+   "tactic": "defense-impairment",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1499",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1027.004",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1614",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1564.007",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1090.004",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1557.002",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1557.002",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1564.003",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1070.010",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1132",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1496",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1684.001",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1565.002",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1543.001",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1213",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1070.009",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1036.010",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1200",
+   "tactic": "initial-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1219.002",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1505",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1485",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1132.002",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1027.006",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1027.010",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1070.004",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1189",
+   "tactic": "initial-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1498",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1546.016",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1546.016",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1037.004",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1037.004",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1111",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1027.002",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1071.001",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1059.005",
+   "tactic": "execution",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1564.005",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1668",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1136",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1204.004",
+   "tactic": "execution",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1018",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1046",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1622",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1622",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1036.006",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1547.007",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1547.007",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1052",
+   "tactic": "exfiltration",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1548.006",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1027.018",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1653",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1665",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1001.002",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1204.001",
+   "tactic": "execution",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1480.001",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1008",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1680",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1124",
+   "tactic": "discovery",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1053.002",
+   "tactic": "execution",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1053.002",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1053.002",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1556",
+   "tactic": "defense-impairment",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1556",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1556",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1056.004",
+   "tactic": "collection",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1056.004",
+   "tactic": "credential-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1495",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1490",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1566.003",
+   "tactic": "initial-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1090.001",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1102.001",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1001.001",
+   "tactic": "command-and-control",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1561.001",
+   "tactic": "impact",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1048.003",
+   "tactic": "exfiltration",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1027.015",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1574.004",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1574.004",
+   "tactic": "execution",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1684.002",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1078.003",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1078.003",
+   "tactic": "persistence",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1078.003",
+   "tactic": "privilege-escalation",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1078.003",
+   "tactic": "initial-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1669",
+   "tactic": "initial-access",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1211",
+   "tactic": "stealth",
+   "enabled": false
+  },
+  {
+   "techniqueID": "T1529",
+   "tactic": "impact",
+   "enabled": false
+  }
+ ],
+ "legendItems": [
+  {
+   "label": "ตรวจจับได้ทุก test",
+   "color": "#5aa469"
+  },
+  {
+   "label": "ตรวจจับได้บาง test",
+   "color": "#f2c94c"
+  },
+  {
+   "label": "มีกฎแต่ตรวจจับไม่ได้",
+   "color": "#f2994a"
+  },
+  {
+   "label": "ไม่มีกฎรองรับ",
+   "color": "#eb5757"
+  },
+  {
+   "label": "มีกฎแต่ไม่ได้ทดสอบ",
+   "color": "#9ec5fe"
+  }
+ ],
+ "showTacticRowBackground": true,
+ "selectSubtechniquesWithParent": false,
+ "layout": {
+  "layout": "side",
+  "showID": true,
+  "showName": true,
+  "showAggregateScores": false,
+  "countUnscored": false,
+  "expandedSubtechniques": "annotated"
+ }
+}
