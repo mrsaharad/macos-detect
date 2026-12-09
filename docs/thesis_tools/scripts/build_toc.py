@@ -22,6 +22,7 @@ PAT = r"<w:p[ >].*?</w:p>|<w:tbl>.*?</w:tbl>"
 
 
 def text(x):
+    x = x.replace("<w:noBreakHyphen/>", "<w:t>-</w:t>")     # ขีดแบบไม่ตัดบรรทัดในรหัสกฎ (MD-0011)
     return "".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", x)).replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">")
 
 

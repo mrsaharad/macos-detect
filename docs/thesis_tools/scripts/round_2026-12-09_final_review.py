@@ -16,7 +16,8 @@ F11 Sigma กำหนดให้ re แยกตัวพิมพ์ แต�
 F12 ภาคผนวก ข ใช้ชื่อยุทธวิธีภาษาไทยคนละชุดกับบทที่ 2-4 -> ใช้ชื่อ ATT&CK
 F13 ภาคผนวก ก Python 3.10 ใช้กับ Dashboard/สคริปต์ ส่วน collector รุ่น 2 ใช้ Python 3.9.6 ของระบบ
 F14 ภาคผนวก ง ไม่มีรายชื่อชุด eval2 (40 test, 23 เทคนิค) -> เพิ่มตาราง ง.2 จาก attacksim/eval2_results.csv
-F15/F16 ช่องว่างเกิน และวงเล็บซ้อน"""
+F15/F16 ช่องว่างเกิน และวงเล็บซ้อน
+F17 การจัดบรรทัด: run ไทยไม่มี cs (หน้า 35), 4 ย่อหน้าที่ถูกยืดเพราะคำอังกฤษยาว, ขีดในรหัสกฎถูกตัดบรรทัด"""
 import csv
 import html
 import os
@@ -206,11 +207,143 @@ tbl = doc[a:b]
 assert tbl.count('w:w="650"') == tbl.count('w:w="3050"') > 20
 doc = doc[:a] + tbl.replace('w:w="650"', 'w:w="800"').replace('w:w="3050"', 'w:w="2900"') + doc[b:]
 
+# ---------- F17 การจัดบรรทัดหลังแก้เนื้อหา (letter_check.py + ภาพตัดบรรทัดจาก PDF ของ Word) ----------
+TH = re.compile(r"[฀-๿]")
+LAT = re.compile(r"[A-Za-z]")
+
+
+def segments(text):
+    """แบ่งข้อความเป็นช่วงไทย/อังกฤษ อักษรกลาง (ช่องว่าง วงเล็บ ตัวเลข) ติดไปกับช่วงก่อนหน้า (เหมือน thai_runs)"""
+    out = []
+    for ch in text:
+        kind = "th" if TH.match(ch) else "lat" if LAT.match(ch) else None
+        if out and (kind is None or kind == out[-1][0]):
+            out[-1][1] += ch
+        elif out and out[-1][0] is None:
+            out[-1] = [kind, out[-1][1] + ch]
+        else:
+            out.append([kind, ch])
+    return out
+
+
+def runs_for(text, rpr_cs):
+    rpr_lat = rpr_cs.replace("<w:cs/>", "")
+    return "".join(f'<w:r>{rpr_cs if k == "th" else rpr_lat}<w:t xml:space="preserve">{escape(x)}</w:t></w:r>'
+                   for k, x in segments(text))
+
+
+# (ก) run ไทยที่ไม่มี <w:cs/> แต่มี <w:lastRenderedPageBreak/> นำหน้า regex ของรอบ thai_runs จึงหาไม่เจอ
+# Word ไม่ตัดคำไทยใน run นี้ ตัดได้แค่ที่ช่องว่าง หน้า 35 จึงมีบรรทัดที่ตัวอักษรห่างมาก (จ ำ น ว น ..., M I T R E)
+RUN2 = re.compile(r"<w:r>(<w:rPr>(?:(?!</w:rPr>).)*</w:rPr>)((?:<w:lastRenderedPageBreak/>)?(?:<w:t[^>]*>[^<]*</w:t>)+)</w:r>", re.S)
+split = []
+
+
+def fixrun(m):
+    rpr, body = m.group(1), m.group(2)
+    text = html.unescape("".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", body)))
+    if not TH.search(text) or "<w:cs/>" in rpr or "Courier" in rpr:
+        return m.group(0)
+    split.append(text[:30])
+    return runs_for(text, rpr.replace("</w:rPr>", "<w:cs/></w:rPr>"))
+
+
+doc = RUN2.sub(fixrun, doc)
+assert len(split) == 1 and split[0].startswith("แล้วแสดงตัวเลขสรุป"), split
+
+# (ข) ย่อหน้าที่บรรทัดถูกยืดเพราะคำอังกฤษยาวตัดไม่ได้ (เส้นทางไฟล์ URL รายชื่อคำสั่ง) -> เรียงประโยคใหม่ ความหมายเดิม
+PARA = re.compile(r"<w:p[ >](?:(?!</w:p>).)*</w:p>", re.S)
+
+
+def para_set(key, new):
+    global doc
+    ms = [m for m in PARA.finditer(doc) if key in html.unescape("".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", m.group(0))))]
+    assert len(ms) == 1, (key, len(ms))
+    g = ms[0].group(0)
+    assert "<w:drawing" not in g and "<w:tab/>" not in g and "<w:br" not in g, key
+    rpr = next(r for r in re.findall(r"<w:r>(<w:rPr>(?:(?!</w:rPr>).)*</w:rPr>)", g, re.S) if "<w:cs/>" in r)
+    head = g[:g.index("</w:pPr>") + 8]
+    doc = doc[:ms[0].start()] + head + runs_for(new, rpr) + "</w:p>" + doc[ms[0].end():]
+
+
+para_set("ตั้งชื่อตามรหัสกฎ เช่น MD-0011.yml",
+         "กฎตรวจจับแต่ละข้อเก็บเป็นไฟล์ YAML หนึ่งไฟล์ที่ตั้งชื่อตามรหัสกฎ เช่น กฎ MD-0011 อยู่ในไฟล์ MD-0011.yml "
+         "โครงสร้างของไฟล์ดัดแปลงจากรูปแบบของ Sigma โดยเพิ่มฟิลด์ภาษาไทยสำหรับใช้อ้างอิงในเอกสาร "
+         "ฟิลด์ทั้งหมดแสดงในตารางที่ 3.7 และตัวอย่างไฟล์กฎแสดงในรูปที่ 3.8")
+para_set("และกลุ่ม selection กำหนดให้เส้นทางไฟล์ต้องมีข้อความ",
+         "กฎในรูปที่ 3.8 ตรวจจับการสร้างไฟล์ .plist ในโฟลเดอร์ LaunchAgents ซึ่งทำให้โปรแกรมเปิดขึ้นเองทุกครั้งที่ผู้ใช้เข้าสู่ระบบ "
+         "และเป็นวิธีฝังตัวที่มัลแวร์บน macOS ใช้บ่อย กฎใช้ category เป็น file_event จึงถูกนำไปเทียบกับเหตุการณ์ create และ rename เท่านั้น "
+         "ส่วนกลุ่ม selection มีสองเงื่อนไขที่ต้องตรงพร้อมกัน คือเส้นทางไฟล์มีข้อความ /Library/LaunchAgents/ และลงท้ายด้วย .plist")
+para_set("การแจ้งเตือนทั้ง 2 รายการมาจากกฎ MD-0022",
+         "การแจ้งเตือนทั้ง 2 รายการมาจากกฎ MD-0022 ซึ่งตรวจคำสั่งที่ใช้สำรวจข้อมูลระบบ ได้แก่ system_profiler, sw_vers, csrutil และ sysctl "
+         "โดยเกิดเมื่อแอป CleanMyMac 5 เรียกคำสั่ง system_profiler SPHardwareDataType และ system_profiler SPDisplaysDataType "
+         "เพื่ออ่านข้อมูลเครื่อง ซึ่งเป็นคำสั่งเดียวกับที่ผู้โจมตีใช้สำรวจระบบ กฎนี้ตั้งระดับความรุนแรงไว้ที่ low "
+         "เพราะคาดไว้แล้วว่าจะพบการใช้งานปกติ ผู้จัดทำไม่ได้แก้กฎหลังพบการแจ้งเตือนนี้ เพราะหากแก้ต้องวัดผลใหม่ทั้งหมด")
+para_set("ต้องระบุตำแหน่งฐานข้อมูลนี้ด้วยตัวแปร DETECT_DB",
+         "ระบบรุ่นที่ 2 ติดตั้งส่วนเก็บข้อมูลเป็น LaunchDaemon ด้วยคำสั่งด้านล่าง ระบบจะเริ่มทำงานทันที เริ่มเองทุกครั้งที่เปิดเครื่อง "
+         "และ launchd จะเปิดใหม่หากหยุดทำงาน โค้ด กฎ และฐานข้อมูลถูกคัดลอกไปไว้ที่ /Library/Application Support/macdetect "
+         "การเปิด Dashboard ต้องระบุตำแหน่งฐานข้อมูลนี้ด้วยตัวแปร DETECT_DB ตามคำสั่งด้านล่าง แล้วเปิดเบราว์เซอร์ไปที่ "
+         "http://localhost:8501 หากแก้กฎในโฟลเดอร์ rules ต้องรันคำสั่งติดตั้งซ้ำเพื่อคัดลอกกฎใหม่")
+
+# (ข2) บรรทัดที่ยืดเกิน 18% (stretch_check.py) ก่อนรอบนี้ เพราะคำอังกฤษยาวถัดไปขึ้นบรรทัดใหม่ทั้งคำ
+# วัดที่ว่างท้ายบรรทัดได้ 3.3–4.7 em จึงเติมคำไทยที่กว้างพอ (วัดด้วยฟอนต์) ไว้หน้าคำนั้น ให้ Word เติมบรรทัดด้วยคำไทยที่ตัดได้
+tsub("รุ่นที่ 2 จึงติดตั้ง collector เป็น LaunchDaemon ด้วยสคริปต์ install_daemon.sh ซึ่งคัดลอกโค้ด",
+     "รุ่นที่ 2 จึงติดตั้ง collector เป็น LaunchDaemon ด้วยสคริปต์ติดตั้งที่ผู้จัดทำเขียนขึ้น (install_daemon.sh) ซึ่งคัดลอกโค้ด")
+tsub("ระบบรุ่นที่ 2 ทำงานเป็น LaunchDaemon ตั้งแต่วันที่ 23 ถึง 27 พฤศจิกายน 2569",
+     "ระบบรุ่นที่ 2 ทำงานเป็นบริการเบื้องหลังแบบ LaunchDaemon ตั้งแต่วันที่ 23 ถึง 27 พฤศจิกายน 2569")
+tsub("รูปแบบแรกคือฐานข้อมูล SQLite ได้แก่ ไฟล์ data/detect.db", "รูปแบบแรกคือฐานข้อมูล SQLite ได้แก่ ไฟล์ฐานข้อมูลหลัก data/detect.db")
+tsub("รุ่นที่ 2 เพิ่มเหตุการณ์ close, truncate, setflags, setextattr, deleteextattr และ btm_launch_item_add รวมเป็น 11 ประเภท",
+     "รุ่นที่ 2 เพิ่มเหตุการณ์ close, truncate, setflags, setextattr, deleteextattr และเหตุการณ์ btm_launch_item_add รวมเป็น 11 ประเภท")
+tsub("เฝ้าดูตำแหน่งที่มัลแวร์ใช้ฝังตัว เช่น LaunchAgent และ LaunchDaemon", "เฝ้าดูตำแหน่งที่มัลแวร์ใช้ฝังตัว เช่น รายการ LaunchAgent และ LaunchDaemon")
+tsub("และฐานข้อมูลไปไว้ที่ /Library/Application Support/macdetect เป็นของ root:wheel และใช้ /usr/bin/python3 ของระบบ แทน Python ที่ติดตั้งเพิ่ม",
+     "และฐานข้อมูลไปไว้ในโฟลเดอร์ระบบ /Library/Application Support/macdetect เป็นของ root:wheel และใช้ Python ของระบบ (/usr/bin/python3) แทน Python ที่ติดตั้งเพิ่ม")
+para_set("process.signing_id และ process.team_id ระบุข้อมูลลายเซ็นดิจิทัล",
+         "ข้อมูลแต่ละเหตุการณ์มีโครงสร้างเป็น JSON ที่ประกอบด้วยฟิลด์สำคัญ เช่น time ระบุเวลาที่เกิดเหตุการณ์ event_type ระบุประเภทเหตุการณ์ "
+         "process.executable.path ระบุเส้นทางไฟล์ของโปรเซสที่ก่อให้เกิดเหตุการณ์ process.ppid ระบุหมายเลขโปรเซสแม่ "
+         "process.signing_id และ process.team_id ระบุข้อมูลลายเซ็นดิจิทัล รวมทั้งฟิลด์ process.is_platform_binary "
+         "ซึ่งระบุว่าเป็นไบนารีของระบบที่มาจาก Apple หรือไม่ สำหรับเหตุการณ์ exec จะมีฟิลด์ event.exec.target.executable.path "
+         "ระบุไฟล์ที่ถูกรัน และ event.exec.args ระบุอาร์กิวเมนต์ของคำสั่งเพิ่มเติม")
+
+# (ค) Word ตัดบรรทัดหลังขีดในรหัสกฎ (MD- | 0019) และชื่อคำสั่ง -> ใช้ขีดแบบไม่ตัดบรรทัด (ไม่แตะโค้ด Courier)
+NBH = re.compile(r"MD-\d{4}|find-generic-password")   # Invoke-AtomicTest ปล่อยให้ตัดที่ขีดได้ (ไม่ตัดแล้วบรรทัดหน้า 54 ยืด 20%)
+nbh = [0]
+
+
+def t_nbh(m):
+    text = html.unescape(m.group(2))
+    if not NBH.search(text):
+        return m.group(0)
+    out, last = [], 0
+    for x in NBH.finditer(text):
+        out.append(text[last:x.start()])
+        out.extend(sum(([p, None] for p in x.group(0).split("-")), [])[:-1])
+        last = x.end()
+        nbh[0] += 1
+    out.append(text[last:])
+    return "".join("<w:noBreakHyphen/>" if p is None else f'<w:t xml:space="preserve">{escape(p)}</w:t>' for p in out if p != "")
+
+
+def r_nbh(m):
+    r = m.group(0)
+    if "Courier" in r or "<w:drawing" in r or "<mc:" in r:
+        return r
+    return re.sub(r"<w:t( [^>]*)?>([^<]*)</w:t>", t_nbh, r)
+
+
+doc = re.sub(r"<w:r>(?:(?!</w:r>).)*</w:r>", r_nbh, doc, flags=re.S)
+assert nbh[0] > 50, nbh
+print("ขีดไม่ตัดบรรทัด:", nbh[0], "จุด", file=sys.stderr)
+
 # ---------- run ไทยที่ไม่มี <w:cs/> (กันพลาดแบบรอบ thai_runs) ----------
 TH = re.compile(r"[฀-๿]")
-bad = [m for m in re.finditer(r"<w:r>(<w:rPr>(?:(?!</w:rPr>).)*</w:rPr>)<w:t[^>]*>([^<]*)</w:t></w:r>", doc, re.S)
-       if TH.search(m.group(2)) and "<w:cs/>" not in m.group(1) and "Courier" not in m.group(1)]
-assert not bad, [html.unescape(m.group(2))[:40] for m in bad]
+bad = []
+for r in re.findall(r"<w:r>(?:(?!</w:r>).)*</w:r>", doc, re.S):
+    if "<mc:" in r or "<w:drawing" in r:
+        continue
+    rp = re.match(r"<w:r>(<w:rPr>(?:(?!</w:rPr>).)*</w:rPr>)?", r).group(1) or ""
+    t = html.unescape("".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", r)))
+    if TH.search(t) and "<w:cs/>" not in rp and "Courier" not in rp:
+        bad.append(t[:40])
+assert not bad, bad
 
 # ---------- จำนวนหน้า ----------
 pages = os.environ.get("PAGES")
