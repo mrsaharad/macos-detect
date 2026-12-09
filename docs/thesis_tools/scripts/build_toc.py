@@ -26,7 +26,9 @@ def text(x):
 
 
 def norm(s):
-    return re.sub(r"\s+", "", s)
+    """ตัดช่องว่างและสระบน/ล่าง/วรรณยุกต์ — PDF จาก Word (Quartz) ดึงข้อความไทยออกมาโดยทำเครื่องหมายเหล่านี้หาย
+    และแยก ำ เป็น ํ + า บางตัวเป็นรหัส U+F700–F71F (glyph วรรณยุกต์ที่เลื่อนตำแหน่ง)"""
+    return re.sub(r"[\sัิ-ฺ็-๎-]", "", s).replace("ำ", "า")
 
 
 # ---------------- รายการจากเนื้อหา ----------------
@@ -156,15 +158,15 @@ def pdf_pages(pdf):
 
 def locate(toc, tbls, figs, labels, texts):
     pages = {}
-    body = next(i for i, t in enumerate(texts) if t.startswith("บทที่1") and "สารบัญ" not in t)
+    body = next(i for i, t in enumerate(texts) if t.startswith(norm("บทที่1")) and norm("สารบัญ") not in t)
     pos = 0
     for k in FRONT:
         h = norm(k)
         if k in ("บทคัดย่อ", "Abstract"):
             hit = next(i for i in range(pos, body) if h in texts[i])
         else:
-            hit = next(i for i in range(pos, body) if texts[i].startswith(h) and not texts[i].startswith(h + "ตาราง")
-                       and not texts[i].startswith(h + "รูป"))
+            hit = next(i for i in range(pos, body) if texts[i].startswith(h) and not texts[i].startswith(h + norm("ตาราง"))
+                       and not texts[i].startswith(h + norm("รูป")))
         pages["f:" + k], pos = labels[hit], hit
     for name, items, conv in (("t", toc, lambda e: e[2]), ("ตาราง", tbls, None), ("รูป", figs, None)):
         pos = body
@@ -183,10 +185,10 @@ def overflow_breaks(toc, tbls, figs, texts):
               ("สารบัญตาราง", [(f"ตาราง:{n}", norm(re.sub(r"^ตาราง(ภาคผนวก)?ที่ [ก-ฮ0-9]+\.\d+ ", "", t))[:25]) for n, t in enumerate(tbls)]),
               ("สารบัญรูป", [(f"รูป:{n}", norm(re.sub(r"^รูป(ภาคผนวก)?ที่ [ก-ฮ0-9]+\.\d+ ", "", t))[:25]) for n, t in enumerate(figs)]))
     for title, items in groups:
-        start = next(i for i, t in enumerate(texts) if t.startswith(norm(title) + "หน้า"))
+        start = next(i for i, t in enumerate(texts) if t.startswith(norm(title) + norm("หน้า")))
         for p in range(start + 1, len(texts)):
             t = texts[p]
-            if t.startswith(norm(title) + "(ต่อ)"):
+            if t.startswith(norm(title) + norm("(ต่อ)")):
                 continue
             if not any(t.startswith(norm(x)) for x in ("สารบัญตาราง", "สารบัญรูป", "สัญลักษณ์")) and items:
                 # หน้าต่อแบบไม่มีหัว: รายการแรกที่ปรากฏบนหน้านี้
@@ -205,8 +207,27 @@ def render(doc, tag):
     if os.path.exists(out):
         os.remove(out)
     subprocess.run(f'cd "{d}" && zip -XrDyq ../out.docx .', shell=True, check=True)
-    subprocess.run([SOFFICE, "--headless", "--convert-to", "pdf", "--outdir", W, out], capture_output=True, check=True)
+    if os.environ.get("RENDER") == "word":
+        word_pdf(out, os.path.join(W, "out.pdf"))
+    else:
+        subprocess.run([SOFFICE, "--headless", "--convert-to", "pdf", "--outdir", W, out], capture_output=True, check=True)
     return pdf_pages(os.path.join(W, "out.pdf"))
+
+
+def word_pdf(docx, pdf):
+    """ให้ Word จัดหน้าเอง (RENDER=word) — ตั้งแต่ใช้ Thai Distributed แล้ว LibreOffice ตัดบรรทัดไม่ตรงกับ Word
+    ทำงานในโฟลเดอร์ container ของ Word เพื่อไม่ให้ Word ถามสิทธิ์เข้าถึงไฟล์"""
+    c = os.path.expanduser("~/Library/Containers/com.microsoft.Word/Data/Documents/toc_render")
+    os.makedirs(c, exist_ok=True)
+    src, dst = os.path.join(c, "toc.docx"), os.path.join(c, "toc.pdf")
+    shutil.copy(docx, src)
+    if os.path.exists(dst):
+        os.remove(dst)
+    script = (f'with timeout of 300 seconds\ntell application "Microsoft Word"\nopen POSIX file "{src}"\ndelay 3\n'
+              f'save as active document file name "{dst}" file format format PDF\nclose active document saving no\n'
+              'end tell\nend timeout')
+    subprocess.run(["osascript", "-e", script], capture_output=True, check=True)
+    shutil.copy(dst, pdf)
 
 
 shutil.rmtree(os.path.join(W, "u"), ignore_errors=True)

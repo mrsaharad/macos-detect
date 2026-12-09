@@ -60,13 +60,13 @@ def run(text, rpr=RPR):
 
 def intro(text):
     """paragraph directly under a Heading2 (first-line indent only)"""
-    return (f'<w:p><w:pPr><w:spacing w:after="120"/><w:ind w:firstLine="720"/><w:jc w:val="both"/>{RPR}</w:pPr>'
+    return (f'<w:p><w:pPr><w:spacing w:after="120"/><w:ind w:firstLine="720"/><w:jc w:val="thaiDistribute"/>{RPR}</w:pPr>'
             f'{run(text)}</w:p>')
 
 
 def body(text):
     """paragraph under a Heading3 (left indent + first line), like 3.1.x"""
-    return (f'<w:p><w:pPr><w:spacing w:after="120"/><w:ind w:left="720" w:firstLine="720"/><w:jc w:val="both"/>{RPR}</w:pPr>'
+    return (f'<w:p><w:pPr><w:spacing w:after="120"/><w:ind w:left="720" w:firstLine="720"/><w:jc w:val="thaiDistribute"/>{RPR}</w:pPr>'
             f'{run(text)}</w:p>')
 
 
@@ -84,7 +84,7 @@ def h3(text):
 
 def draft(text):
     """grey italic placeholder, same look as the existing [ร่าง: ...] paragraphs"""
-    return (f'<w:p><w:pPr><w:spacing w:after="120"/><w:ind w:left="720"/><w:jc w:val="both"/>{RPR_GREY}</w:pPr>'
+    return (f'<w:p><w:pPr><w:spacing w:after="120"/><w:ind w:left="720"/><w:jc w:val="thaiDistribute"/>{RPR_GREY}</w:pPr>'
             f'{run("[ร่าง: " + text + "]", RPR_GREY)}</w:p>')
 
 
@@ -182,12 +182,12 @@ def rewrite_para(m, new_text):
 def lead(bold, text, style="body"):
     """paragraph that starts with a bold run-in heading"""
     ind = '<w:ind w:left="720" w:firstLine="720"/>' if style == "body" else '<w:ind w:firstLine="720"/>'
-    return (f'<w:p><w:pPr><w:spacing w:after="120"/>{ind}<w:jc w:val="both"/>{RPR}</w:pPr>'
+    return (f'<w:p><w:pPr><w:spacing w:after="120"/>{ind}<w:jc w:val="thaiDistribute"/>{RPR}</w:pPr>'
             f'{run(bold + " ", RPR_B)}{run(text)}</w:p>')
 
 
 def note(text):
-    return (f'<w:p><w:pPr><w:spacing w:after="120"/><w:jc w:val="both"/>{RPR}</w:pPr>{run(text)}</w:p>')
+    return (f'<w:p><w:pPr><w:spacing w:after="120"/><w:jc w:val="thaiDistribute"/>{RPR}</w:pPr>{run(text)}</w:p>')
 
 
 class Ed:
