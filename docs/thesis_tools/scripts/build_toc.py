@@ -1,5 +1,7 @@
 """สร้างสารบัญ สารบัญตาราง และสารบัญรูป ตามรูปแบบคู่มือ (ตัวอย่างที่ 8–10)
-- รายการ: บทที่ N + หัวข้อ x.x (Heading2), บรรณานุกรม, ภาคผนวก, ประวัติผู้เขียน, คำบรรยายตาราง/รูป (ย่อหน้าตัวหนา)
+- รายการ: บทที่ N + หัวข้อ x.x (Heading2) และ x.x.x (Heading3) ตาม PJTP2 "สารบัญจะปรากฏหัวข้อถึงระดับนี้เท่านั้น",
+  บรรณานุกรม, ภาคผนวก, ประวัติผู้เขียน, คำบรรยายตาราง/รูป (ย่อหน้าตัวหนา ไม่นับคำบรรยาย "(ต่อ)" ของตารางที่แบ่งหน้า)
+- รายการส่วนหน้า บทที่ บรรณานุกรม ภาคผนวก ประวัติผู้เขียน เป็นตัวหนา (คู่มือตัวอย่างที่ 8); หน้าต่อที่เริ่มกลางบทใส่ "บทที่ N (ต่อ)"
 - เลขหน้า: แปลงเป็น PDF ด้วย LibreOffice แล้วอ่านเลขหน้าที่พิมพ์บนหัวกระดาษ วนซ้ำจนเลขหน้าคงที่
 - หน้าที่รายการล้นไปหน้าถัดไป ใส่หัว "สารบัญ (ต่อ)" + "หน้า" ตามคู่มือ
 ข้อจำกัด: เลขหน้าคิดจากการจัดหน้าของ LibreOffice ถ้า Word ตัดหน้าต่างไปเล็กน้อย ต้องตรวจในเล่มอีกครั้ง
@@ -47,11 +49,13 @@ def collect(doc):
             toc.append(("chapter", f"{t}  {nxt}", t + nxt))
         elif 'w:val="Heading2"' in g and re.match(r"\d+\.\d+ ", t):
             toc.append(("section", t, t))
+        elif 'w:val="Heading3"' in g and re.match(r"\d+\.\d+\.\d+ ", t):
+            toc.append(("sub", t, t))
         elif t in ("บรรณานุกรม", "ประวัติผู้เขียน") and len(t) < 20:
             toc.append(("chapter", t, t))
         elif re.fullmatch(r"ภาคผนวก [ก-ฮ]", t):
             toc.append(("chapter", f"{t}  {nxt}", t + nxt))
-        elif "<w:b/>" in g and re.match(r"ตาราง(ภาคผนวก)?ที่ [ก-ฮ0-9]+\.\d+ ", t):
+        elif "<w:b/>" in g and re.match(r"ตาราง(ภาคผนวก)?ที่ [ก-ฮ0-9]+\.\d+ ", t) and not t.endswith("(ต่อ)"):
             tbls.append(t)
         elif "<w:b/>" in g and re.match(r"รูป(ภาคผนวก)?ที่ [ก-ฮ0-9]+\.\d+ ", t):
             figs.append(t)
@@ -59,6 +63,7 @@ def collect(doc):
 
 
 FRONT = ["บทคัดย่อ", "Abstract", "กิตติกรรมประกาศ", "สารบัญ", "สารบัญตาราง", "สารบัญรูป", "สัญลักษณ์และคำย่อ"]
+LABEL = {"บทคัดย่อ": "บทคัดย่อภาษาไทย", "Abstract": "บทคัดย่อภาษาอังกฤษ"}      # ชื่อในสารบัญตาม PJTP1
 
 
 # ---------------- XML ----------------
@@ -69,17 +74,18 @@ def ppr(left, hanging, before=0, keep=False, tabs=""):
             f'<w:ind w:left="{left}" w:right="400" w:hanging="{hanging}"/>{T.RPR}</w:pPr>')
 
 
-def entry(label, page, left=0, hanging=0, before=0, num=None):
+def entry(label, page, left=0, hanging=0, before=0, num=None, bold=False):
     tabs = f'<w:tab w:val="left" w:pos="{left}"/>' if num else ""
     head = (T.run(num) + '<w:r><w:tab/></w:r>') if num else ""
-    return (f'<w:p>{ppr(left, hanging, before, tabs=tabs)}{head}{T.run(label)}'
-            f'<w:r><w:tab/></w:r>{T.run(str(page))}</w:p>')
+    rpr = T.RPR_B if bold else T.RPR
+    return (f'<w:p>{ppr(left, hanging, before, tabs=tabs)}{head}{T.run(label, rpr)}'
+            f'<w:r>{rpr}<w:tab/></w:r>{T.run(str(page), rpr)}</w:p>')
 
 
-def plain(t, jc="left", before=0, page_break=False):
+def plain(t, jc="left", before=0, page_break=False, bold=False):
     return (f'<w:p><w:pPr>{"<w:pageBreakBefore/>" if page_break else ""}'
             f'<w:spacing w:before="{before}" w:after="0" w:line="240" w:lineRule="auto"/><w:jc w:val="{jc}"/>'
-            f'{T.RPR}</w:pPr>{T.run(t)}</w:p>')
+            f'{T.RPR}</w:pPr>{T.run(t, T.RPR_B if bold else T.RPR)}</w:p>')
 
 
 def cont_header(title_tpl, title, sub=None):
@@ -98,14 +104,20 @@ def build(doc, pages, breaks):
     # --- สารบัญ ---
     out = []
     for k in FRONT:
-        out.append(("f:" + k, entry(k, pages.get("f:" + k, "?"))))
+        out.append(("f:" + k, entry(LABEL.get(k, k), pages.get("f:" + k, "?"), bold=True), None))
+    chap = None
     for n, (kind, label, _) in enumerate(toc):
         key = f"t:{n}"
         if kind == "chapter":
-            out.append((key, entry(label, pages.get(key, "?"), before=120)))
+            chap = re.match(r"บทที่ \d+", label)
+            chap = chap.group(0) if chap else None
+            out.append((key, entry(label, pages.get(key, "?"), before=120, bold=True), None))
+        elif kind == "section":
+            out.append((key, entry(label, pages.get(key, "?"), left=600), chap))
         else:
-            out.append((key, entry(label, pages.get(key, "?"), left=600)))
-    toc_xml = "".join((cont_header(tpl["สารบัญ"], "สารบัญ (ต่อ)") if k in breaks else "") + x for k, x in out)
+            out.append((key, entry(label, pages.get(key, "?"), left=1300), chap))
+    toc_xml = "".join((cont_header(tpl["สารบัญ"], "สารบัญ (ต่อ)") + (plain(f"{c} (ต่อ)", bold=True) if c else "")
+                       if k in breaks else "") + x for k, x, c in out)
 
     def listing(items, prefix, word, title, appx_word):
         res, appx = [], False
@@ -195,8 +207,8 @@ def overflow_breaks(toc, tbls, figs, texts):
                 # หน้าต่อแบบไม่มีหัว: รายการแรกที่ปรากฏบนหน้านี้
                 first = min(((t.find(nd), k) for k, nd in items if t.find(nd) >= 0), default=None)
                 if first:
-                    br.add(first[1])
-                    continue
+                    br.add(first[1])     # เพิ่มทีละหน้า: หัว (ต่อ) ที่ใส่ใหม่ดันรายการถัดไป ตำแหน่งล้นหน้าถัดไปต้องวัดใหม่
+                    break
             break
     return br
 
@@ -227,7 +239,13 @@ def word_pdf(docx, pdf):
     script = (f'with timeout of 300 seconds\ntell application "Microsoft Word"\nopen POSIX file "{src}"\ndelay 3\n'
               f'save as active document file name "{dst}" file format format PDF\nclose active document saving no\n'
               'end tell\nend timeout')
-    subprocess.run(["osascript", "-e", script], capture_output=True, check=True)
+    for attempt in range(3):          # Word ผ่าน AppleScript ล้มเป็นครั้งคราว: ปิดเอกสารที่ค้างแล้วลองใหม่
+        res = subprocess.run(["osascript", "-e", script], capture_output=True, text=True)
+        if res.returncode == 0:
+            break
+        subprocess.run(["osascript", "-e", 'tell application "Microsoft Word" to close every document saving no'], capture_output=True)
+    else:
+        raise RuntimeError(res.stderr)
     shutil.copy(dst, pdf)
 
 
@@ -238,7 +256,7 @@ T.open_doc(os.path.join(W, "u"))
 orig = T.read_doc()
 
 pages, breaks = {}, set()
-for it in range(6):
+for it in range(15):
     doc, toc, tbls, figs = build(orig, pages, breaks)
     labels, texts = render(doc, it)
     new_pages = locate(toc, tbls, figs, labels, texts)
@@ -250,4 +268,4 @@ for it in range(6):
         break
     pages, breaks = new_pages, new_breaks
 else:
-    sys.exit("เลขหน้าไม่นิ่งหลัง 6 รอบ")
+    sys.exit("เลขหน้าไม่นิ่งหลัง 15 รอบ")
