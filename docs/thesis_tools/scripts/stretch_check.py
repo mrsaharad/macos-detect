@@ -32,6 +32,10 @@ for pno, body in enumerate(re.findall(r"<page [^>]*>(.*?)</page>", xml, re.S), 1
               re.findall(r'<word xMin="([\d.]+)" yMin="[\d.]+" xMax="([\d.]+)" yMax="[\d.]+">([^<]*)</word>', ln)]
         if len(ws) < 3 or float(x1) < right - 4 or not 14 < float(y1) - float(y0) < 30:
             continue
+        # บรรทัดโค้ด: Courier New 10 pt กว้างตัวละ 6.0 pt พอดี และชิดซ้าย จึงไม่มีการยืด แต่ถ้ามีภาษาไทย (Sarabun) ปนอยู่
+        # ความกว้างจะผ่านเกณฑ์ 0.6 ด้านล่างและถูกนับผิดว่ายืด -> ข้ามบรรทัดที่มีคำอังกฤษ >= 2 คำ กว้างตัวละ 6.0 pt
+        if sum(len(t) >= 3 and t.isascii() and abs((b - a) / len(t) - 6.0) < 0.03 for a, b, t in ws) >= 2:
+            continue
         act = float(x1) - float(x0)                     # รวมช่องว่าง: Thai Distributed ยืดทั้งตัวอักษรและช่องว่าง
         # pdftotext แยกตัวอักษรที่ถูกยืดออกเป็นคำย่อย ("ทํ า งาน") — ช่องที่แคบกว่าช่องว่างจริงคือช่องไฟที่ถูกยืด ให้ต่อกลับเป็นคำเดียว
         text = ws[0][2]

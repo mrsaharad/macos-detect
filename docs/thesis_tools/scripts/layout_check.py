@@ -1,5 +1,5 @@
 """ตรวจปัญหาการจัดหน้าจาก PDF ที่ render แล้ว: หน้าโล่งกลางบท, หัวข้อ/ชื่อตารางค้างท้ายหน้า,
-ชื่อรูปหลุดไปต้นหน้า, หน้าที่มีเนื้อหาไม่กี่บรรทัด
+ชื่อรูปหลุดไปต้นหน้า, หน้าที่มีเนื้อหาไม่กี่บรรทัด, หน้าว่าง
 รัน: python3 layout_check.py <out.pdf>"""
 import re
 import subprocess
@@ -30,6 +30,7 @@ for i, (w, h, body) in enumerate(pages, 1):
 
 for k, (i, h, ls) in enumerate(info):
     if not ls:
+        print(f"PDF {i}: หน้าว่าง (มีแค่เลขหน้า)")
         continue
     top, bottom = 0.12 * h, 0.92 * h
     fill = (ls[-1][1] - top) / (bottom - top)
